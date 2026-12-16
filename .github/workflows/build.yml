@@ -134,7 +134,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Check ADRs
-        run: uvx --from 'git+https://github.com/todofixthis/phx-claude-siat@86f320fb6af2894dafd30cbd1e0dc1cbdb5c4575#subdirectory=skills/writing-adrs' phx-adr check # 9.2.0
+        run: uvx --from 'git+https://github.com/todofixthis/phx-claude-siat@f49b4450e29e4ec8cef5f09a8e38c12cd4dd8f7d#subdirectory=skills/writing-adrs' phx-adr check # 9.3.0
 
   # Renovate's own validator checks renovate.json at a pin Renovate bumps
   # (ADR 026 in todofixthis/cookiecutter-py).
