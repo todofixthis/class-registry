@@ -42,12 +42,30 @@
   },
   "packageRules": [
     {
+      "description": "Wait three days before offering any update, so a hijacked release is likely caught first. An update whose source gives no release date is offered with a Dependency Dashboard warning rather than held forever (ADR 030 in todofixthis/cookiecutter-py).",
+      "matchPackageNames": ["*"],
+      "minimumReleaseAge": "3 days",
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Don't delay lockfile maintenance or updates with no single release, such as pins and rollbacks, as Renovate's own npm and PyPI presets don't (ADR 030 in todofixthis/cookiecutter-py).",
+      "matchUpdateTypes": ["bump", "lockFileMaintenance", "lockfileUpdate", "pin", "replacement", "rollback"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Offer releases from todofixthis's own repos at once (ADR 030 in todofixthis/cookiecutter-py). The package name must be todofixthis's as well as the source URL, since a registry takes the source URL from the publisher's own metadata. Only the datasources listed qualify, so a registry added later stays delayed until someone checks who controls its names.",
+      "matchDatasources": ["git-refs", "git-tags", "github-digest", "github-releases", "github-tags", "pypi"],
+      "matchPackageNames": ["https://github.com/todofixthis/**", "phx-*", "todofixthis/**"],
+      "matchSourceUrls": ["https://github.com/todofixthis/**"],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "Never bump Python: an agent session rotates it with the rotate-python-versions skill, which also removes compat code (ADR 015 in todofixthis/cookiecutter-py).",
       "enabled": false,
       "matchDepNames": ["python"]
     },
     {
-      "description": "Never bump the GitHub provider's major: the todofixthis Terraform module owns that constraint, so a new major arrives through a module release (ADR 001 in todofixthis/terraform-github-repository; ADR 025 in todofixthis/cookiecutter-py).",
+      "description": "Never bump the GitHub provider's major: the todofixthis Terraform module owns that constraint, so a new major arrives through a module release (ADR 008 in todofixthis/terraform-github-repository; ADR 025 in todofixthis/cookiecutter-py).",
       "enabled": false,
       "matchPackageNames": ["integrations/github"],
       "matchUpdateTypes": ["major"]
@@ -69,5 +87,6 @@
         "* 0-3 1 * *"
       ]
     }
-  ]
+  ],
+  "rebaseWhen": "behind-base-branch"
 }
