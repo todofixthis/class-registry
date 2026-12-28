@@ -141,6 +141,13 @@ env_list = [
     "py313",
     "py312",
 ]
+# Where the project has no `.venv` directory, tox writes a `.venv` file naming
+# one of its environments (a PEP 832 redirect file), and tools such as uv then
+# treat that test environment as the project's own. Off, so each tool keeps the
+# environment it is configured with. Keep it off, and don't ignore the file in
+# `.gitignore`, whether instead of this setting or as well as it (ADR 031 in
+# todofixthis/cookiecutter-py).
+venv_redirect = false
 
 [tool.tox.env_run_base]
 commands = [
