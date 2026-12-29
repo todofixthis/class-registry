@@ -33,4 +33,12 @@ terraform.tfstate*
 .tox
 
 # virtualenv
+# No `.venv` entry, on purpose (ADR 031 in todofixthis/cookiecutter-py). An
+# untracked `.venv` file is a PEP 832 redirect file: some tool wrote it to tell
+# other tools, uv among them, which environment to use. Don't ignore the file.
+# Find the tool that wrote it and switch its redirect off where that tool is
+# configured, as `venv_redirect` in `pyproject.toml` does for tox. If the tool
+# has no such setting, leave the file visible and reopen the ADR. A `.venv`
+# directory that uv creates needs no entry, since uv writes a `.gitignore`
+# inside it.
 .venv.*/

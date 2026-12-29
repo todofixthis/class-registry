@@ -235,7 +235,7 @@ gh issue close <number> --comment "Implemented in [v<version>](https://github.co
 # ClassRegistry v<version>
 
 > [!CAUTION]
-> **Alpha software — here be dragons**
+> **Pre-release software — here be dragons**
 > This is an early release. APIs, configuration formats, and CLI flags may change without notice in future versions. Bugs and crashes are possible.
 
 <one-sentence summary of the release character>
